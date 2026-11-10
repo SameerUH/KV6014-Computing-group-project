@@ -21,8 +21,12 @@ try
     $user = $statement->fetch();
 
     if ($user && password_verify($in['password'], $user['password_hash'])) {
-        respond(['message' => 'Login successful', 'user_id' => $user['id']], 200);
-    
+        
+        session_start();
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $user['id'];
+        respond(['message' => 'Login successful'], 200);
+
     }
     respond(['error' => 'Invalid email or password'], 401);
 }
