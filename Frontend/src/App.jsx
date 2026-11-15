@@ -28,9 +28,11 @@ export default function App() {
 
     <div className="p-6 mx-auto my-0">
       <h1 className="text-3xl font-bold flex justify-center mb-1">Find a role</h1>
+      <div className='max-h-[40vh] overflow-y-auto pr-2 border-2 border-black justify-center w-1/2 mx-auto my-0'>
       {opps.map(o => (
         <OpportunityOutput key={o.id} opps={[o]} />
       ))}
+      </div>
     </div>
 
     <div className='justify-center w-1/2 mx-auto my-0'>
