@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import OpportunityOutput from './components/OpportunityOutput'
 
 export default function App() {
   const [opps, setOpps] = useState([])
@@ -26,15 +27,18 @@ export default function App() {
     </div>
 
     <div className="p-6 mx-auto my-0">
-      <h1 className="text-3xl font-bold flex justify-center mb-1 underline">Opportunities</h1>
-      {opps.map(o => <p key={o.id}>{o.title}</p>)}
-      <div className='w-1/2 mx-auto bg-gray-300 border-black border-2 rounded-sm h-40'></div>
+      <h1 className="text-3xl font-bold flex justify-center mb-1">Find a role</h1>
+      <div className='max-h-[40vh] overflow-y-auto pr-2 border-2 border-black justify-center w-1/2 mx-auto my-0'>
+      {opps.map(o => (
+        <OpportunityOutput key={o.id} opps={[o]} />
+      ))}
+      </div>
     </div>
 
     <div className='justify-center w-1/2 mx-auto my-0'>
       <div className='h-10 border-bs-gray-600 rounded-sm mb-5 bg-gray-300 border-2'><p className='flex justify-center'>Mission</p></div>
       <div className='h-10 border-black rounded-sm mb-5 bg-gray-300 border-2'><p className='flex justify-center'>Vision</p></div>
-      <div className='h-10 border-black rounded-sm mb-5 bg-gray-300 border-2'><p className='flex justify-center'>Values</p></div>
+      <div className='h-10 border-black rounded-sm mb-5 bg-gray-300 border-2'><p className='flex justify-center'>Stories</p></div>
     </div>
 
     <div className='flex w-full h-20 border-black border-2 rounded-xs justify-evenly items-center bg-gray-300'>
