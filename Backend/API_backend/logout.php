@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 session_start();
-setcookie(session_name(), '', 100);
+setcookie(session_name(), '', time() - 3600, '/');
 session_destroy();
 $_SESSION = [];
 respond(['message' => 'Logout successful'], 200);
