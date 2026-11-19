@@ -16,12 +16,13 @@ if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) {
 
 try {
     $stmt = getDB()->prepare(
-        'INSERT INTO users (email, password_hash, full_name) VALUES (?, ?, ?)'
+        'INSERT INTO users (email, password_hash, full_name, phone) VALUES (?, ?, ?, ?)'
     );
     $stmt->execute([
         $in['email'],
         password_hash($in['password'], PASSWORD_DEFAULT),
         $in['full_name'],
+        $in['phone'] ?? null,
     ]);
     respond(['message' => 'Registered'], 201);
 } catch (PDOException $e) {
