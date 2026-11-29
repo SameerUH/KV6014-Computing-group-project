@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import SignUp from './SignUp';
 import OpportunityOutput from './components/OpportunityOutput';
+import Login from './Login';
 
 export default function App() {
   const [opps, setOpps] = useState([])
@@ -16,7 +17,7 @@ export default function App() {
     <BrowserRouter>
       <div className='flex w-full bg-gray-50 h-20 mx-auto my-0 justify-between items-center border-black border-2'>
         <div className='w-10 h-10 bg-black ml-10'></div>
-        <Link to='/signup' className='text-black mr-10 text-lg'>Volunteer Login</Link>
+        <Link to='/login' className='text-black mr-10 text-lg'>Volunteer Login</Link>
       </div>
 
       <Routes>
@@ -51,6 +52,7 @@ export default function App() {
           }
         />
         <Route path='/signup' element={<SignUp />} />
+        <Route path='/login' element={<Login />} />
       </Routes>
 
       <div className='flex w-full h-20 border-black border-2 rounded-xs justify-evenly items-center bg-gray-300'>
