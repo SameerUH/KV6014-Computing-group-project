@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import SignUp from './SignUp';
 import OpportunityOutput from './components/OpportunityOutput';
 import Login from './Login';
+import ForgotPassword from './ForgotPassword';
+import Dashboard from './Dashboard';
 
 export default function App() {
   const [opps, setOpps] = useState([])
@@ -53,10 +55,12 @@ export default function App() {
         />
         <Route path='/signup' element={<SignUp />} />
         <Route path='/login' element={<Login />} />
+        <Route path='/forgotpassword' element={<ForgotPassword />} />
+        <Route path='/dashboard' element={<Dashboard />} />
       </Routes>
 
       <div className='flex w-full h-20 border-black border-2 rounded-xs justify-evenly items-center bg-gray-300'>
-        <Link to='/' className='text-m font-semibold'><p>Home</p></Link>
+        <Link to='/dashboard' className='text-m font-semibold'><p>Home</p></Link>
         <div><p className='text-m font-semibold'>Discover</p></div>
         <div><p className='text-m font-semibold'>Calendar</p></div>
         <div><p className='text-m font-semibold'>More</p></div>
