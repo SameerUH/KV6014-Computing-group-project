@@ -84,9 +84,9 @@ function SignUp() {
                 <Link to="/login" className="flex items-center justify-center border-2 border-gray-700 rounded-md w-3/4 h-15 my-5 font-bold text-2xl bg-gray-200 align-middle">Login</Link>
 
                 <div className="w-3/4 flex py-5 items-center">
-                    <div className="flex-grow border-t border-black border-2"></div>
-                    <span className="flex-shrink mx-2 text-xl">or</span>
-                    <div className="flex-grow border-t border-black border-2"></div>
+                    <div className="grow border-t border-black border-2"></div>
+                    <span className="shrink mx-2 text-xl">or</span>
+                    <div className="grow border-t border-black border-2"></div>
                 </div>
                 <p className="w-3/4 text-sm text-center text-gray-600">By tapping continue with Google or Apple, you agree to VolunteerMatch Terms of Use and Privacy Policy.</p>
 

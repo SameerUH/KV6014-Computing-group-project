@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import OpportunityOutput from "./components/OpportunityOutput";
+import { Link } from "react-router-dom";
 
 function Dashboard () {
     const [opps, setOpps] = useState([])
@@ -12,7 +13,7 @@ function Dashboard () {
     return (
         <>
         <div className="flex mx-0 my-auto justify-center mt-5">
-            <div className="font-bold text-7xl rounded-full border-2 border-black bg-gray-300 flex items-center justify-center font-mono h-30 w-30">J</div>
+            <Link className="font-bold text-7xl rounded-full border-2 border-black bg-gray-300 flex items-center justify-center font-mono h-30 w-30" to="/profile">J</Link>
         </div>
 
         <div>
