@@ -1,0 +1,43 @@
+$kind: http-request
+url: http://localhost:8000/API_backend/availability.php
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"availability\": [\r
+
+    \        {\r
+
+    \            \"day_of_week\": 0,\r
+
+    \            \"start_time\": \"09:00\",\r
+
+    \            \"end_time\": \"12:00\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"day_of_week\": 0,\r
+
+    \            \"start_time\": \"15:00\",\r
+
+    \            \"end_time\": \"18:00\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"day_of_week\": 2,\r
+
+    \            \"start_time\": \"10:00\",\r
+
+    \            \"end_time\": \"14:00\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 10000

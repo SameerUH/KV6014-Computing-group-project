@@ -6,9 +6,13 @@ body:
   type: json
   content: "{\r
 
-    \  \"email\": \"ben.test2@mail.com\",\r
+    \    \r
 
-    \  \"password\": \"password123\"\r
+    \    \"email\": \"test2@mail.com\",\r
+
+    \    \"password\": \"password123\"\r
+
+    \    \r
 
     }"
 order: 7000

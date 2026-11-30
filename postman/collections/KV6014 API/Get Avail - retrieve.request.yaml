@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8000/API_backend/availability.php
+method: GET
+order: 12000
