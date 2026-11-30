@@ -3,7 +3,7 @@
 require __DIR__ . '/../config_backend/db.php';
 require __DIR__ . '/../config_backend/helpers.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'PUT') {
     respond(['error' => 'Method not allowed'], 405);
 }
 
@@ -13,8 +13,9 @@ if (!isset($_SESSION['user_id'])) {
     respond(['error' => 'Unauthorized'], 401);
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 try {
-    $stmt = getDB()->prepare('SELECT id, day_of_week, start_time, end_time FROM availability WHERE user_id = ? order by day_of_week, start_time');
+    $stmt = getDB()->prepare('SELECT id, full_name, email, phone, bio FROM users WHERE id = ?');
 
     $stmt->execute([$_SESSION['user_id']]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -26,4 +27,37 @@ try {
 
 } catch (PDOException $e) {
     respond(['error' => 'Database error'], 500);
+}
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
+    $in = jsonInput();
+
+    if (empty($in['full_name']) || empty($in['email'])) {
+        respond(['error' => 'Fields need to be filled'], 400);
+    }
+
+    if (!is_string($in['full_name']) || !is_string($in['email'])) {
+        respond(['error' => 'Full name and email arent valid '], 400);
+    }
+
+    if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) {
+        respond(['error' => 'Invalid email format'], 400);
+    }
+    $phone = $in['phone'] ?? null;
+    if ($phone !== null && !is_string($phone)) {
+        respond(['error' => 'Phone number must be a string'], 400);
+    }
+    $bio = $in['bio'] ?? null;
+    if ($bio !== null && !is_string($bio)) {
+        respond(['error' => 'Bio must be a string'], 400);
+    }
+    try {
+        $stmt = getDB()->prepare('UPDATE users SET full_name = ?, email = ?, phone = ?, bio = ? WHERE id = ?');
+        
+        $stmt->execute([$in['full_name'], $in['email'], $phone, $bio, $_SESSION['user_id']]);
+        respond(['message' => 'Profile updated'], 200);
+    } catch (PDOException $e) {
+        respond(['error' => 'Database error'], 500);
+    }
 }
