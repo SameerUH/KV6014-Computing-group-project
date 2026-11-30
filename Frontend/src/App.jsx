@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import SignUp from './SignUp';
 import OpportunityOutput from './components/OpportunityOutput';
+import Login from './Login';
+import ForgotPassword from './ForgotPassword';
+import Dashboard from './Dashboard';
+import Discover from './Discover';
+import Profile from './Profile';
+import Calendar from './Calendar';
 
 export default function App() {
   const [opps, setOpps] = useState([])
@@ -16,7 +22,7 @@ export default function App() {
     <BrowserRouter>
       <div className='flex w-full bg-gray-50 h-20 mx-auto my-0 justify-between items-center border-black border-2'>
         <div className='w-10 h-10 bg-black ml-10'></div>
-        <Link to='/signup' className='text-black mr-10 text-lg'>Volunteer Login</Link>
+        <Link to='/login' className='text-black mr-10 text-lg'>Volunteer Login</Link>
       </div>
 
       <Routes>
@@ -51,13 +57,19 @@ export default function App() {
           }
         />
         <Route path='/signup' element={<SignUp />} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/forgotpassword' element={<ForgotPassword />} />
+        <Route path='/dashboard' element={<Dashboard />} />
+        <Route path='/discover' element={<Discover />} />
+        <Route path='/profile' element={<Profile />} />
+        <Route path='/calendar' element={<Calendar />} />
       </Routes>
 
       <div className='flex w-full h-20 border-black border-2 rounded-xs justify-evenly items-center bg-gray-300'>
-        <Link to='/' className='text-m font-semibold'><p>Home</p></Link>
-        <div><p className='text-m font-semibold'>Discover</p></div>
-        <div><p className='text-m font-semibold'>Calendar</p></div>
-        <div><p className='text-m font-semibold'>More</p></div>
+        <Link to='/dashboard' className='text-m font-semibold'><div className='flex justify-center text-3xl'>⌂</div><p>Home</p></Link>
+        <Link to='/discover' className='text-m font-semibold'><div className='flex justify-center text-3xl'>⌕</div><p>Discover</p></Link>
+        <Link to='/calendar' className='text-m font-semibold'><div className='flex justify-center text-3xl'>🗓</div><p>Calendar</p></Link>
+        <div><div className='flex justify-center text-3xl'>…</div><p className='text-m font-semibold'>More</p></div>
       </div>
     </BrowserRouter>
   )

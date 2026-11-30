@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const register_backend = '/API_backend/register.php';
 
@@ -80,9 +81,13 @@ function SignUp() {
                 <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value={loading ? 'Signing up...' : 'Sign Up'} disabled={loading} />
 
                 <p className="w-3/4 text-xl font-bold">Already have an account?</p>
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Login"/>
+                <Link to="/login" className="flex items-center justify-center border-2 border-gray-700 rounded-md w-3/4 h-15 my-5 font-bold text-2xl bg-gray-200 align-middle">Login</Link>
 
-                <p className="w-3/4 text-xl font-bold flex justify-center mb-5">Or</p>
+                <div className="w-3/4 flex py-5 items-center">
+                    <div className="grow border-t border-black border-2"></div>
+                    <span className="shrink mx-2 text-xl">or</span>
+                    <div className="grow border-t border-black border-2"></div>
+                </div>
                 <p className="w-3/4 text-sm text-center text-gray-600">By tapping continue with Google or Apple, you agree to VolunteerMatch Terms of Use and Privacy Policy.</p>
 
                 <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Google"/>
