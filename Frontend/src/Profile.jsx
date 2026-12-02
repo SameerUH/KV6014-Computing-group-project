@@ -1,3 +1,5 @@
+import Navbar from "./components/Navbar";
+
 function Profile () {
     return (
         <>
@@ -30,6 +32,7 @@ function Profile () {
             <h2 className="mx-10 text-2xl font-bold mb-2">Interest</h2>
             <p className="mx-10">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate maiores voluptatibus, doloribus facilis quis facere unde nesciunt! Quidem iure ab nemo, quae harum incidunt enim expedita. Aperiam officia recusandae nisi! Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quasi nisi expedita accusamus culpa aliquam repudiandae placeat odit error corporis soluta, a minus non omnis debitis nihil quia fugiat modi voluptatem.</p>
         </div>
+        <Navbar />
         </>
     );
 }

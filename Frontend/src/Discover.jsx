@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import OpportunityOutput from "./components/OpportunityOutput";
+import Navbar from "./components/Navbar";
 
 function Discover () {
     const [opps, setOpps] = useState([])
@@ -32,6 +33,7 @@ function Discover () {
                 ))}
             </div>
         </div>
+        <Navbar />
         </>
     );
 }

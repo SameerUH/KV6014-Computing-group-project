@@ -5,6 +5,8 @@ import { addDays, format, formatISO, isToday, parseISO, startOfWeek } from "date
 import { DayPicker } from "@daypicker/react";
 import { enGB } from "@daypicker/react/locale";
 import "@daypicker/react/style.css";
+import Navbar from "./components/Navbar";
+
 
 const HOURS_PER_AVAILABLE_DAY = 2; // placeholder
 const REWARD_PER_HOUR = 0.5; // placeholder
@@ -77,6 +79,7 @@ function Calendar() {
   const totalRewards = totalHours * REWARD_PER_HOUR;
 
   return (
+    <>
     <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col bg-white text-neutral-900">
       <header className="flex items-center justify-between px-10 pb-5 pt-10">
         <h1 className="text-5xl font-bold">Calendar</h1>
@@ -142,6 +145,8 @@ function Calendar() {
         </p>
       </section>
     </div>
+    <Navbar />
+    </>
   );
 }
 

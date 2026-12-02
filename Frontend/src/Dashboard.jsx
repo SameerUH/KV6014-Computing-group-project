@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import OpportunityOutput from "./components/OpportunityOutput";
 import { Link } from "react-router-dom";
+import Navbar from "./components/Navbar";
 
 function Dashboard () {
     const [opps, setOpps] = useState([])
@@ -37,6 +38,8 @@ function Dashboard () {
             </div>
 
         </div>
+
+        <Navbar />
         </>
     );
 }
