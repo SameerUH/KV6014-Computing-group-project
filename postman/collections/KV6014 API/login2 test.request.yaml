@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/API_backend/login.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \r
+
+    \    \"email\": \"test2@mail.com\",\r
+
+    \    \"password\": \"password123\"\r
+
+    \    \r
+
+    }"
+order: 7000

@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:8000/API_backend/register.php
+description: ""
+url: http://localhost:8000/API_backend/register.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"full_name\": \"Ben Test\",\r
+
+    \  \"email\": \"ben.test2@mail.com\",\r
+
+    \  \"password\": \"password123\"\r
+
+    }"
+order: 5000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8000/API_backend/availability.php
+method: PUT
+body:
+  type: json
+  content: "{}"
+order: 17000
