@@ -22,6 +22,12 @@ CREATE TABLE IF NOT EXISTS availability (
   end_time TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS availability_days (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    availability_date TEXT NOT NULL,
+    PRIMARY KEY (user_id, availability_date)
+);
+
 
 CREATE TABLE IF NOT EXISTS opportunities (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
