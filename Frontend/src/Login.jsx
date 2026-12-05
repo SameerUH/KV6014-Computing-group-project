@@ -1,7 +1,51 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
-function Login () {
+const login_backend = '/API_backend/login.php';
+const after_login_route = '/dashboard';
+function Login() {
+    const navigate = useNavigate();
+    const { refresh } = useAuth();
+
+    const [form, setForm] = useState({ email: '', password: '' });
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) =>
+        setForm({ ...form, [e.target.name]: e.target.value });
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        try {
+            const res = await fetch(login_backend, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin', // sends/stores the PHP session cookie
+                body: JSON.stringify({
+                    email: form.email.trim(),
+                    password: form.password
+                }),
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                setError(data.error || 'Something went wrong');
+                return;
+            }
+
+            await refresh(); // tell AuthContext about the new session first
+            navigate(after_login_route);
+        } catch {
+            setError('Could not reach the server...');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <>
         <div>
@@ -10,16 +54,19 @@ function Login () {
         </div>
 
         <div>
-            <form className="w-full flex flex-col items-center">
+            <form onSubmit={handleSubmit} className="w-full flex flex-col items-center">
                 <p className="w-3/4 text-2xl font-bold mb-5">Welcome</p>
 
-                <input name="userlogin" className="w-3/4 h-10 border-2 rounded-md border-black px-2 mb-5" placeholder="Email or Phone" type="text" required />
-                <input name="password" className="w-3/4 h-10 border-2 rounded-md border-black px-2" placeholder="Password" type="text" required />
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value="Sign In" />
+                <input name="email" value={form.email} onChange={handleChange} className="w-3/4 h-10 border-2 rounded-md border-black px-2 mb-5" placeholder="Email" type="email" required />
+                <input name="password" value={form.password} onChange={handleChange} className="w-3/4 h-10 border-2 rounded-md border-black px-2" placeholder="Password" type="password" required />
+
+                {error && <p className="w-3/4 text-red-600 mt-4">{error}</p>}
+
+                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value={loading ? 'Signing in...' : 'Sign In'} disabled={loading} />
 
                 <p className="w-3/4 text-xl text-gray-700">Forgot password?</p>
                 <Link to="/forgotpassword" className="flex items-center justify-center border-2 border-gray-700 rounded-md w-3/4 h-15 my-5 font-bold text-2xl bg-gray-200 align-middle">Click here to reset</Link>
-                
+
                 <div className="w-3/4 flex py-5 items-center">
                     <div className="grow border-t border-black border-2"></div>
                     <span className="shrink mx-2 text-xl">or</span>
@@ -31,8 +78,8 @@ function Login () {
                     By tapping continue with Google or Apple, you agree to VolunteerMatch's Terms of Use and Privacy Policy
                 </p>
 
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value="Continue with Google" />
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value="Continue with Apple" />
+                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Google" />
+                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Apple" />
             </form>
         </div>
         </>

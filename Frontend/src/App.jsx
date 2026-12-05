@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar.jsx";
+import { AuthProvider } from "./AuthContext.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 import Landing from "./Landing.jsx";
 import SignUp from "./SignUp.jsx";
 import Login from "./Login.jsx";
@@ -11,18 +12,23 @@ import Calendar from "./Calendar.jsx";
 
 function App() {
     return (
-        <>
+        <AuthProvider>
             <Routes>
+                {/* Public pages */}
                 <Route path='/' element={<Landing />} />
                 <Route path='/signup' element={<SignUp />} />
                 <Route path='/login' element={<Login />} />
                 <Route path='/forgotpassword' element={<ForgotPassword />} />
-                <Route path='/dashboard' element={<Dashboard />} />
-                <Route path='/discover' element={<Discover />} />
-                <Route path='/profile' element={<Profile />} />
-                <Route path='/calendar' element={<Calendar />} />
+
+                {/* Logged-in pages only */}
+                <Route element={<ProtectedRoute />}>
+                    <Route path='/dashboard' element={<Dashboard />} />
+                    <Route path='/discover' element={<Discover />} />
+                    <Route path='/profile' element={<Profile />} />
+                    <Route path='/calendar' element={<Calendar />} />
+                </Route>
             </Routes>
-        </>
+        </AuthProvider>
     );
 }
 

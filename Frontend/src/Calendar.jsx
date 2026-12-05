@@ -1,12 +1,13 @@
 //   npm install date-fns @daypicker/react
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { addDays, format, formatISO, isToday, parseISO, startOfWeek } from "date-fns";
 import { DayPicker } from "@daypicker/react";
 import { enGB } from "@daypicker/react/locale";
 import "@daypicker/react/style.css";
 import Navbar from "./components/Navbar";
 
+const availability_backend = '/API_backend/availability2.php';
 
 const HOURS_PER_AVAILABLE_DAY = 2; // placeholder
 const REWARD_PER_HOUR = 0.5; // placeholder
@@ -47,6 +48,53 @@ function Calendar() {
   const [view, setView] = useState("week");
   const [weekOffset, setWeekOffset] = useState(0);
   const [availability, setAvailability] = useState({}); // { "2026-11-30": true }
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  // Load the user's saved days once when the page opens
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const res = await fetch(availability_backend, { credentials: 'same-origin' });
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data.error || 'Could not load your availability');
+          return;
+        }
+        setAvailability(data.availability || {});
+      } catch {
+        setError('Could not reach the server...');
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, []);
+
+  // Saves ONE day. Updates the screen straight away, then rolls back if the server says no.
+  const saveDay = async (key, available) => {
+    setError('');
+    setAvailability((prev) => ({ ...prev, [key]: available }));
+
+    let message = 'Could not reach the server...';
+    try {
+      const res = await fetch(availability_backend, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ availability_date: key, available }),
+      });
+      if (res.ok) return;
+      const data = await res.json().catch(() => ({}));
+      message = data.error || 'Could not save your availability';
+    } catch {
+      // network failure: keep the default message
+    }
+
+    // Failed: put the day back how it was
+    setAvailability((prev) => ({ ...prev, [key]: !available }));
+    setError(message);
+  };
 
   // Week view dates
   const monday = useMemo(
@@ -58,19 +106,28 @@ function Calendar() {
     [monday]
   );
 
-  // Week -> state
+  // Week -> backend
   const toggleDay = (date) => {
     const key = toKey(date);
-    setAvailability((prev) => ({ ...prev, [key]: !prev[key] }));
+    saveDay(key, !availability[key]);
   };
 
-  // Month -> state. DayPicker hands back the full list of selected dates.
+  // Month -> backend. DayPicker hands back the full list of selected dates,
+  // so compare it with what we have and save only the day(s) that changed.
   const selectedDates = useMemo(
     () => Object.keys(availability).filter((k) => availability[k]).map(parseISO),
     [availability]
   );
   const handleMonthSelect = (dates = []) => {
-    setAvailability(Object.fromEntries(dates.map((d) => [toKey(d), true])));
+    const next = new Set(dates.map(toKey));
+
+    Object.keys(availability)
+      .filter((k) => availability[k] && !next.has(k))
+      .forEach((k) => saveDay(k, false));
+
+    next.forEach((k) => {
+      if (!availability[k]) saveDay(k, true);
+    });
   };
 
   // Footer totals: derived, not stored
@@ -93,7 +150,11 @@ function Calendar() {
         </div>
       </header>
 
-      {view === "week" ? (
+      {error && <p className="px-10 pb-4 text-red-600">{error}</p>}
+
+      {loading ? (
+        <p className="px-10 py-8 text-lg">Loading your availability...</p>
+      ) : view === "week" ? (
         <>
           <div className="flex items-stretch border-y border-neutral-300 bg-neutral-100">
             <button type="button" aria-label="Previous week" onClick={() => setWeekOffset((o) => o - 1)} className="w-16 border-r border-neutral-300 text-3xl cursor-pointer">◂</button>

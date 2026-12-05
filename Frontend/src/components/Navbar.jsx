@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import LogoutButton from "./LogoutButton";
 
 function Navbar() {
     return (
@@ -6,7 +7,7 @@ function Navbar() {
             <Link to='/dashboard' className='text-m font-semibold'><div className='flex justify-center text-3xl'>⌂</div><p>Home</p></Link>
             <Link to='/discover' className='text-m font-semibold'><div className='flex justify-center text-3xl'>⌕</div><p>Discover</p></Link>
             <Link to='/calendar' className='text-m font-semibold'><div className='flex justify-center text-3xl'>🗓</div><p>Calendar</p></Link>
-            <div><div className='flex justify-center text-3xl'>…</div><p className='text-m font-semibold'>More</p></div>
+            <LogoutButton />
         </div>
     );
 }
