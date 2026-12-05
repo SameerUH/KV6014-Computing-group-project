@@ -1,5 +1,8 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import { useAuth } from "./AuthContext.jsx";
+
+const profile_backend = '/API_backend/profile.php';
 
 function getInitials(name = '', count = 2) {
     return name
@@ -12,7 +15,56 @@ function getInitials(name = '', count = 2) {
 }
 
 function Profile () {
-    const { user } = useAuth();
+    const { user, refresh } = useAuth();
+
+    const [editing, setEditing] = useState(false);
+    const [draft, setDraft] = useState('');
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
+
+    const startEditing = () => {
+        setDraft(user.bio || '');
+        setError('');
+        setEditing(true);
+    };
+
+    const cancelEditing = () => {
+        setEditing(false);
+        setError('');
+    };
+
+    const saveBio = async () => {
+        setError('');
+        setSaving(true);
+
+        try {
+            const res = await fetch(profile_backend, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    // PUT replaces every field, so send the current values back unchanged
+                    full_name: user.full_name,
+                    email: user.email,
+                    phone: user.phone ?? null,
+                    bio: draft.trim()
+                }),
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                setError(data.error || 'Could not save your bio');
+                return;
+            }
+
+            await refresh(); // reload the user so the new bio shows everywhere
+            setEditing(false);
+        } catch {
+            setError('Could not reach the server...');
+        } finally {
+            setSaving(false);
+        }
+    };
 
     return (
         <>
@@ -20,8 +72,34 @@ function Profile () {
 
         <div className="flex w-full justify-between mb-5">
             <div className="font-bold text-7xl rounded-full border-2 border-black bg-gray-300 flex items-center justify-center font-mono h-30 w-30 ml-10">{getInitials(user.full_name, 1)}</div>
-            <div className="bg-gray-300 flex items-center justify-center h-30 w-1/2 p-3 overflow-y-auto text-center whitespace-pre-line">
-                {user.bio || 'No bio yet'}
+
+            <div className="w-1/2 flex flex-col">
+                {editing ? (
+                    <>
+                        <textarea value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={500} placeholder="Write something about yourself..." className="bg-gray-300 h-30 w-full p-3 border-2 border-black rounded-md resize-none" autoFocus/>
+                        <p className="text-sm text-gray-600 text-right">{draft.length}/500</p>
+
+                        {error && <p className="text-red-600">{error}</p>}
+
+                        <div className="flex gap-2 mt-2">
+                            <button type="button" onClick={saveBio} disabled={saving} className="border-2 border-gray-700 rounded-md px-4 py-1 font-bold bg-gray-200 cursor-pointer">
+                                {saving ? 'Saving...' : 'Save'}
+                            </button>
+                            <button type="button" onClick={cancelEditing} disabled={saving} className="border-2 border-gray-700 rounded-md px-4 py-1 font-bold bg-white cursor-pointer">
+                                Cancel
+                            </button>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <div className="bg-gray-300 flex items-center justify-center h-30 w-full p-3 overflow-y-auto text-center whitespace-pre-line">
+                            {user.bio || 'No bio yet'}
+                        </div>
+                        <button type="button" onClick={startEditing} className="mt-2 self-start border-2 border-gray-700 rounded-md px-4 py-1 font-bold bg-gray-200 cursor-pointer">
+                            Edit bio
+                        </button>
+                    </>
+                )}
             </div>
         </div>
 

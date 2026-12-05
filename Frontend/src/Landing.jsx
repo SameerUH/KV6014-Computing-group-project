@@ -36,8 +36,6 @@ function Landing() {
         ))}
       </div>
     </div>
-
-    <Navbar />
     </>
   );
 }

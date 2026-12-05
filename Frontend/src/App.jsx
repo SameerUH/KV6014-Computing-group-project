@@ -9,6 +9,7 @@ import Dashboard from "./Dashboard.jsx";
 import Discover from "./Discover.jsx";
 import Profile from "./Profile.jsx";
 import Calendar from "./Calendar.jsx";
+import OpportunityDetails from "./OpportunityDetails.jsx";
 
 function App() {
     return (
@@ -26,6 +27,7 @@ function App() {
                     <Route path='/discover' element={<Discover />} />
                     <Route path='/profile' element={<Profile />} />
                     <Route path='/calendar' element={<Calendar />} />
+                    <Route path='/opportunities/:id' element={<OpportunityDetails />} />
                 </Route>
             </Routes>
         </AuthProvider>
