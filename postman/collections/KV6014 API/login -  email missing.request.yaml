@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/API_backend/login.php
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"password\": \"123456\"\r
+
+    }"
+order: 4000
