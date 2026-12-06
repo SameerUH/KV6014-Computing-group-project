@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 }
 
 try {
-
+// grab the ID so we can use view opportunity button
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
 
@@ -25,7 +25,7 @@ if (isset($_GET['id'])) {
     respond($opportunity, 200);
     
 }
-
+// grabs all opps
 $rows = getDB()->query('SELECT * FROM opportunities ORDER BY start_date')->fetchAll();
 respond($rows);
 }
