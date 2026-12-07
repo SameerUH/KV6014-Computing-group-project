@@ -13,7 +13,7 @@ if (!isset($_SESSION['user_id'])) {
 
 
 $in = jsonInput();
-// sets the opportunity_id variable to the value of the opportunity_id key, if it doesnt exist it will be null.
+// sets the opportunity_id variable to the value of the opportunity_id key
 $opportunity_id = $in['opportunity_id'] ?? null;
 
 if (!is_int($opportunity_id) || $opportunity_id <= 0) {
@@ -32,7 +32,11 @@ if ($statement->fetchColumn() === false) {
     respond(['error' => 'no opportunity found'], 404);
 
 }
-}
-catch (PDOException $e) {
+$statement = $db->prepare('INSERT INTO opportunity_signups (user_id, opportunity_id) VALUES (?,?)');
+$statement->execute([$_SESSION['user_id'], $opportunity_id]);
+respond(['message' => 'Opportunity signed up for'], 200);
+
+} catch (PDOException $e) {
     respond(['error' => 'Database error'], 500);
 }
+
