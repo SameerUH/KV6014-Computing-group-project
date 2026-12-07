@@ -28,6 +28,7 @@ $statement = $db->prepare('SELECT id FROM opportunities WHERE id = ?');
 // execute the statement with the provided opportunity_id
 $statement->execute([$opportunity_id]);
 // looks for ID, 
+
 if ($statement->fetchColumn() === false) {
     respond(['error' => 'no opportunity found'], 404);
 
