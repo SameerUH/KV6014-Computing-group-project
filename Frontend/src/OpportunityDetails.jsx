@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { format, isValid, parseISO } from "date-fns";
 import Navbar from "./components/Navbar";
+import foodbankimage from "./assets/foodbankimage.jpg";
+import parkcleanupimage from "./assets/parkcleanup.jpg";
+import readingbuddyimage from "./assets/readingbuddy.jpg";
+
 
 const opportunity_backend = '/API_backend/opportunities.php';
 
@@ -47,6 +51,12 @@ function InfoRow({ icon, children }) {
         </li>
     );
 }
+
+const imageByTitle = {
+  'Food Bank Helper': foodbankimage,
+  'Park Clean-up': parkcleanupimage,
+  'Reading Buddy': readingbuddyimage
+};
 
 function OpportunityDetails() {
     const { id } = useParams();
@@ -94,8 +104,6 @@ function OpportunityDetails() {
         return () => { cancelled = true; };
     }, [id]);
 
-    // Back goes to wherever the user came from (Home or Discover).
-    // If they opened this page directly there is nothing to go back to, so use the dashboard.
     const goBack = () => {
         if (location.key === 'default') navigate('/dashboard');
         else navigate(-1);
@@ -111,7 +119,7 @@ function OpportunityDetails() {
                 <h2 className='flex text-2xl justify-center mt-2 mb-5'>Cause you can...</h2>
             </div>
 
-            <button type="button" onClick={goBack} className="text-2xl font-bold mb-5 cursor-pointer">
+            <button type="button" onClick={goBack} className="text-2xl font-bold mb-5 cursor-pointer bg-gray-200 border-2 border-gray-700 rounded-md px-4 py-3">
                 &lt; Back
             </button>
 
@@ -126,7 +134,7 @@ function OpportunityDetails() {
 
             {opp && (
                 <>
-                    <div className="w-full bg-black rounded-sm h-30 mb-5 text-blue-500 text-3xl font-bold">Picture potentially?</div>
+                    <img className="w-full rounded-sm h-30 mb-5 object-cover border-black border-2" src={imageByTitle[opp.title]} alt={opp.title}></img>
 
                     <h1 className="text-3xl font-bold">{opp.title}</h1>
                     <p className="text-gray-700 mb-5">{opp.organisation}</p>
@@ -155,6 +163,14 @@ function OpportunityDetails() {
                         <>
                             <h2 className="text-2xl font-bold mb-1">What you'll gain</h2>
                             <p className="mb-5 whitespace-pre-line">{opp.benefits}</p>
+                        </>
+                    )}
+
+
+                    {opp.details && (
+                        <>
+                            <h2 className="text-2xl font-bold mb-1">What you'll do</h2>
+                            <p className="mb-5 whitespace-pre-line">{opp.details}</p>
                         </>
                     )}
 
