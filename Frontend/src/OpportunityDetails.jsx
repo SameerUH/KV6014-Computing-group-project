@@ -8,6 +8,7 @@ import readingbuddyimage from "./assets/readingbuddy.jpg";
 
 
 const opportunity_backend = '/API_backend/opportunities.php';
+const signup_backend = '/API_backend/opportunitiySignups.php'; // spelled to match the file name
 
 // Wireframe style: "15, December 2026". Falls back to the raw text if it isn't a clean date.
 function formatDate(value) {
@@ -67,6 +68,10 @@ function OpportunityDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    const [signedUp, setSignedUp] = useState(false);
+    const [signingUp, setSigningUp] = useState(false);
+    const [signupError, setSignupError] = useState('');
+
     useEffect(() => {
         let cancelled = false;
 
@@ -103,6 +108,55 @@ function OpportunityDetails() {
         load();
         return () => { cancelled = true; };
     }, [id]);
+
+    // Has this user already signed up to this opportunity?
+    useEffect(() => {
+        let cancelled = false;
+        setSignedUp(false);
+        setSignupError('');
+
+        const loadSignups = async () => {
+            try {
+                const res = await fetch(signup_backend, { credentials: 'same-origin' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!cancelled) setSignedUp((data.signups || []).includes(Number(id)));
+            } catch {
+                // leave as "not signed up"; the button still works
+            }
+        };
+
+        loadSignups();
+        return () => { cancelled = true; };
+    }, [id]);
+
+    // Apply (POST) or withdraw (DELETE) depending on the current state
+    const toggleSignup = async () => {
+        const applying = !signedUp;
+        setSignupError('');
+        setSigningUp(true);
+
+        try {
+            const res = await fetch(signup_backend, {
+                method: applying ? 'POST' : 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                body: JSON.stringify({ opportunity_id: Number(id) }),
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                setSignupError(data.error || 'Could not update your sign-up');
+                return;
+            }
+
+            setSignedUp(applying);
+        } catch {
+            setSignupError('Could not reach the server...');
+        } finally {
+            setSigningUp(false);
+        }
+    };
 
     const goBack = () => {
         if (location.key === 'default') navigate('/dashboard');
@@ -178,8 +232,19 @@ function OpportunityDetails() {
                     <button type="button" className="w-full h-12 border-2 border-gray-700 rounded-md bg-gray-200 font-bold text-2xl cursor-pointer">
                         Save Opportunity
                     </button>
-                    <button type="button" className="w-full h-12 border-2 border-gray-700 rounded-md bg-gray-200 font-bold text-2xl cursor-pointer mb-2">
-                        Apply now
+
+                    {signedUp && (
+                        <p className="text-center text-lg font-bold">✓ You're signed up for this opportunity</p>
+                    )}
+                    {signupError && <p className="text-center text-red-600">{signupError}</p>}
+
+                    <button
+                        type="button"
+                        onClick={toggleSignup}
+                        disabled={signingUp}
+                        className={`w-full h-12 border-2 border-gray-700 rounded-md font-bold text-2xl cursor-pointer mb-2 disabled:opacity-50 ${signedUp ? 'bg-white' : 'bg-gray-200'}`}
+                    >
+                        {signingUp ? 'Saving...' : signedUp ? 'Withdraw' : 'Apply now'}
                     </button>
                 </div>
                 </>

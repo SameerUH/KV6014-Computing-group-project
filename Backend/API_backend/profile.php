@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
     try {
         $stmt = getDB()->prepare('UPDATE users SET full_name = ?, email = ?, phone = ?, bio = ?, skills = ?, interests = ? WHERE id = ?');
         
-        $stmt->execute([$in['full_name'], $in['email'], $phone, $bio, $_SESSION['user_id']]);
+        $stmt->execute([$in['full_name'], $in['email'], $phone, $bio, $skills, $interests, $_SESSION['user_id']]);
         respond(['message' => 'Profile updated'], 200);
     } catch (PDOException $e) {
         respond(['error' => 'Database error'], 500);
