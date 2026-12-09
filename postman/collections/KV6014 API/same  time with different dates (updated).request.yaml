@@ -1,0 +1,34 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/API_backend/availability.php
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"availability\": [\r
+
+    \    {\r
+
+    \      \"availability_date\": \"2026-12-13\",\r
+
+    \      \"start_time\": \"09:00\",\r
+
+    \      \"end_time\": \"12:00\"\r
+
+    \    },\r
+
+    \    {\r
+
+    \      \"availability_date\": \"2026-12-12\",\r
+
+    \      \"start_time\": \"09:00\",\r
+
+    \      \"end_time\": \"12:00\"\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+order: 19000

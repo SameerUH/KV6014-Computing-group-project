@@ -15,7 +15,7 @@ if (!isset($_SESSION['user_id'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 try {
-    $stmt = getDB()->prepare('SELECT id, full_name, email, phone, bio FROM users WHERE id = ?');
+    $stmt = getDB()->prepare('SELECT id, full_name, email, phone, bio, skills, interests FROM users WHERE id = ?');
 
     $stmt->execute([$_SESSION['user_id']]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -46,14 +46,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
     }
     $phone = $in['phone'] ?? null;
     if ($phone !== null && !is_string($phone)) {
-        respond(['error' => 'Phone number must be a string'], 400);
+        respond(['error' => 'Phone number must be string'], 400);
     }
     $bio = $in['bio'] ?? null;
     if ($bio !== null && !is_string($bio)) {
-        respond(['error' => 'Bio must be a string'], 400);
+        respond(['error' => 'Bio must be string'], 400);
+    }
+    $skills = $in['skills'] ?? null;
+    if ($skills !== null && !is_string($skills)) {
+        respond(['error' => 'Skills must be string'], 400);
+    }
+    $interests = $in['interests'] ?? null;
+    if ($interests !== null && !is_string($interests)) {
+        respond(['error' => 'interests must be string'], 400);
     }
     try {
-        $stmt = getDB()->prepare('UPDATE users SET full_name = ?, email = ?, phone = ?, bio = ? WHERE id = ?');
+        $stmt = getDB()->prepare('UPDATE users SET full_name = ?, email = ?, phone = ?, bio = ?, skills = ?, interests = ? WHERE id = ?');
         
         $stmt->execute([$in['full_name'], $in['email'], $phone, $bio, $_SESSION['user_id']]);
         respond(['message' => 'Profile updated'], 200);
