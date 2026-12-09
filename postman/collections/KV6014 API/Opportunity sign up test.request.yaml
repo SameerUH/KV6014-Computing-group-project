@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8000/API_backend/opportunitiySignups.php
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"opportunity_id\": 2\r\n}"
+order: 29000

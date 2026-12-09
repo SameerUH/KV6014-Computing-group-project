@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/API_backend/availability2.php
+method: PUT
+body:
+  type: json
+  content: '{"availability_date":"2026-12-10","available":true}'
+order: 25000

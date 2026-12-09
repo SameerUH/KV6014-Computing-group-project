@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/API_backend/opportunities.php?id=3
+method: GET
+queryParams:
+  id: "3"
+order: 22000

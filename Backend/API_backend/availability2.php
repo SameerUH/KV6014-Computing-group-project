@@ -20,10 +20,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         );
 
         $statement->execute([$_SESSION['user_id']]);
+
         $dates = $statement->fetchAll(PDO::FETCH_COLUMN);
 
+       // create availability variable and start with an emptyu array.
         $availability = [];
-
+       // loops through the dates for each date and sets the value to true in the availability array.
         foreach ($dates as $date) {
             $availability[$date] = true;
         }
@@ -40,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
     if (!isset($in['availability_date'], $in['available'])) {
         respond(['error' => 'Availability date and available status are required'], 400);
     }
-
+     // tells the system that we expect a boolean value.
     if (!is_bool($in['available'])) {
         respond(['error' => 'Available must be true or false'], 400);
     }
@@ -49,12 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
         !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $in['availability_date'])) {
         respond(['error' => 'Availability date must be in YYYY-MM-DD format'], 400);
     }
-
+   // explode function splits the date using -
     $dateParts = explode('-', $in['availability_date']);
+    // convert date parts from string to int
     $year = (int) $dateParts[0];
     $month = (int) $dateParts[1];
     $day = (int) $dateParts[2];
-
+    // checkdate function checks the date.
     $validDate = checkdate($month, $day, $year);
 
     if (!$validDate) {
