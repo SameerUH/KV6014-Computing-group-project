@@ -87,36 +87,18 @@ function Profile () {
         <div className="w-full h-30 my-10 flex justify-center items-center bg-gray-300 font-bold text-7xl">{getInitials(user.full_name)}</div>
 
         <div className="flex w-full justify-between mb-5">
-            <div className="font-bold text-7xl rounded-full border-2 border-black bg-gray-300 flex items-center justify-center font-mono h-30 w-30 ml-10">{getInitials(user.full_name, 1)}</div>
+            <div className="font-bold text-7xl max-sm:text-5xl rounded-full border-2 border-black bg-gray-300 flex items-center justify-center font-mono h-30 w-30 max-sm:h-24 max-sm:w-24 max-sm:shrink-0 ml-10 max-sm:ml-4">{getInitials(user.full_name, 1)}</div>
 
-            <div className="w-1/2 flex flex-col mr-10">
-                <textarea
-                    name="bio"
-                    value={draft.bio}
-                    onChange={handleChange}
-                    maxLength={500}
-                    placeholder="Add a bio..."
-                    aria-label="Bio"
-                    className={`${fieldClass} h-30 resize-none text-center`}
-                />
+            <div className="w-1/2 max-sm:w-3/5 flex flex-col mr-10 max-sm:mr-4">
+                <textarea name="bio" value={draft.bio} onChange={handleChange} maxLength={500} placeholder="Add a bio..." aria-label="Bio" className={`${fieldClass} h-30 resize-none text-center`}/>
                 <p className="text-sm text-gray-600 text-right">{draft.bio.length}/500</p>
 
-                <input
-                    name="phone"
-                    type="tel"
-                    inputMode="tel"
-                    value={draft.phone}
-                    onChange={handleChange}
-                    maxLength={20}
-                    placeholder="📞 Add a phone number"
-                    aria-label="Phone number"
-                    className={`${fieldClass} mt-2`}
-                />
+                <input name="phone" type="tel" inputMode="tel" value={draft.phone} onChange={handleChange} maxLength={20} placeholder="📞 Add a phone number" aria-label="Phone number" className={`${fieldClass} mt-2`}/>
             </div>
         </div>
 
         {(dirty || error) && (
-            <div className="w-3/4 mx-auto mb-5 flex flex-col gap-2">
+            <div className="w-3/4 max-md:w-11/12 mx-auto mb-5 flex flex-col gap-2">
                 {error && <p className="text-red-600">{error}</p>}
                 <div className="flex gap-2">
                     <button type="button" onClick={save} disabled={saving || !dirty} className="border-2 border-gray-700 rounded-md px-4 py-1 font-bold bg-gray-200 cursor-pointer disabled:opacity-50">
@@ -129,43 +111,28 @@ function Profile () {
             </div>
         )}
 
-        <div className="flex py-5 justify-evenly">
-            <div className="flex px-5 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">Open to</div>
-            <div className="flex px-5 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">Availability</div>
-            <div className="flex px-5 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">...</div>
-            <div className="flex px-5 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">Preferences</div>
-            <div className="flex px-5 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">Skills</div>
+        <div className="flex py-5 justify-evenly max-md:flex-wrap max-md:justify-center max-md:gap-2 max-md:px-4">
+            <div className="flex px-5 max-md:px-3 h-10 rounded-md border-2 border-black bg-gray-300 text-xl max-md:text-base font-bold justify-center items-center">Open to</div>
+            <div className="flex px-5 max-md:px-3 h-10 rounded-md border-2 border-black bg-gray-300 text-xl max-md:text-base font-bold justify-center items-center">Availability</div>
+            <div className="flex px-5 max-md:px-3 h-10 rounded-md border-2 border-black bg-gray-300 text-xl max-md:text-base font-bold justify-center items-center">...</div>
+            <div className="flex px-5 max-md:px-3 h-10 rounded-md border-2 border-black bg-gray-300 text-xl max-md:text-base font-bold justify-center items-center">Preferences</div>
+            <div className="flex px-5 max-md:px-3 h-10 rounded-md border-2 border-black bg-gray-300 text-xl max-md:text-base font-bold justify-center items-center">Skills</div>
         </div>
 
-        <div className="w-3/4 mb-10">
-            <h1 className="mx-10 text-3xl font-bold mb-2">About {user.full_name}</h1>
+        <div className="w-3/4 max-md:w-full mb-10">
+            <h1 className="mx-10 max-sm:mx-4 text-3xl max-sm:text-2xl font-bold mb-2">About {user.full_name}</h1>
 
-            <h2 className="mx-10 text-2xl font-bold mb-2">Top Skills</h2>
-            <div className="mx-10 mb-10">
-                <input
-                    name="skills"
-                    type="text"
-                    value={draft.skills}
-                    onChange={handleChange}
-                    placeholder="e.g. First aid, Teaching, Event planning"
-                    aria-label="Skills"
-                    className={fieldClass}
-                />
+            <h2 className="mx-10 max-sm:mx-4 text-2xl font-bold mb-2">Top Skills</h2>
+            <div className="mx-10 max-sm:mx-4 mb-10">
+                <input name="skills" type="text" value={draft.skills} onChange={handleChange} placeholder="e.g. First aid, Teaching, Event planning" aria-label="Skills" className={fieldClass} />
             </div>
 
-            <h2 className="mx-10 text-2xl font-bold mb-2">Experience</h2>
-            <p className="mx-10 mb-10">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam beatae facere impedit in iste quas aut mollitia atque repellendus hic rem illum aperiam odio velit eveniet, molestias nihil doloribus neque?</p>
+            <h2 className="mx-10 max-sm:mx-4 text-2xl font-bold mb-2">Experience</h2>
+            <p className="mx-10 max-sm:mx-4 mb-10">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam beatae facere impedit in iste quas aut mollitia atque repellendus hic rem illum aperiam odio velit eveniet, molestias nihil doloribus neque?</p>
 
-            <h2 className="mx-10 text-2xl font-bold mb-2">Interest</h2>
-            <div className="mx-10">
-                <textarea
-                    name="interests"
-                    value={draft.interests}
-                    onChange={handleChange}
-                    placeholder="e.g. Environment, Youth work, Animal welfare"
-                    aria-label="Interests"
-                    className={`${fieldClass} h-24 resize-none`}
-                />
+            <h2 className="mx-10 max-sm:mx-4 text-2xl font-bold mb-2">Interest</h2>
+            <div className="mx-10 max-sm:mx-4">
+                <textarea name="interests" value={draft.interests} onChange={handleChange} placeholder="e.g. Environment, Youth work, Animal welfare" aria-label="Interests" className={`${fieldClass} h-24 resize-none`} />
             </div>
         </div>
         <Navbar />

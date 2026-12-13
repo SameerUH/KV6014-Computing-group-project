@@ -27,15 +27,15 @@ function Dashboard () {
         </div>
 
         <div className="w-full flex flex-col">
-            <h1 className="w-1/2 text-2xl font-bold mb-2 self-center">Welcome, {user.full_name}</h1>
+            <h1 className="w-1/2 max-md:w-11/12 text-2xl font-bold mb-2 self-center">Welcome, {user.full_name}</h1>
             <div className="flex py-5 justify-evenly">
                 <div className="flex w-15 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">£</div>
                 <div className="flex w-15 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">🕓︎</div>
                 <div className="flex w-15 h-10 rounded-md border-2 border-black bg-gray-300 text-xl font-bold justify-center items-center">📺︎</div>
             </div>
 
-            <h1 className="w-1/2 text-2xl font-bold mb-2 self-center">Matches for you</h1>
-            <div className='max-h-[40vh] overflow-y-auto pr-2 border-2 border-black justify-center w-1/2 mx-auto my-0 mb-10'>
+            <h1 className="w-1/2 max-md:w-11/12 text-2xl font-bold mb-2 self-center">Matches for you</h1>
+            <div className='max-h-[40vh] overflow-y-auto pr-2 border-2 border-black justify-center w-1/2 max-md:w-11/12 mx-auto my-0 mb-10'>
                 {opps.map(o => ( 
                     <OpportunityOutput key={o.id} opps={[o]} />
                 ))}

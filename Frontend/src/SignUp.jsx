@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const register_backend = '/API_backend/register.php';
 
-const inputClass = 'w-3/4 h-10 mb-10 border-2 rounded-md border-black px-2';
+const inputClass = 'w-3/4 max-sm:w-11/12 h-10 mb-10 border-2 rounded-md border-black px-2';
 
 function SignUp() {
     const [form, setForm] = useState({
@@ -75,23 +75,23 @@ function SignUp() {
                 <input name="password" value={form.password} onChange={handleChange} className={inputClass} placeholder="Password" type="password" required />
                 <input name="confirmPassword" value={form.confirmPassword} onChange={handleChange} className={inputClass} placeholder="Confirm Password" type="password" required />
 
-                {error && <p className="w-3/4 text-red-600 mb-4">{error}</p>}
-                {success && <p className="w-3/4 text-green-700 mb-4">{success}</p>}
+                {error && <p className="w-3/4 max-sm:w-11/12 text-red-600 mb-4">{error}</p>}
+                {success && <p className="w-3/4 max-sm:w-11/12 text-green-700 mb-4">{success}</p>}
 
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value={loading ? 'Signing up...' : 'Sign Up'} disabled={loading} />
+                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 max-sm:w-11/12 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="submit" value={loading ? 'Signing up...' : 'Sign Up'} disabled={loading} />
 
-                <p className="w-3/4 text-xl font-bold">Already have an account?</p>
-                <Link to="/login" className="flex items-center justify-center border-2 border-gray-700 rounded-md w-3/4 h-15 my-5 font-bold text-2xl bg-gray-200 align-middle">Login</Link>
+                <p className="w-3/4 max-sm:w-11/12 text-xl font-bold">Already have an account?</p>
+                <Link to="/login" className="flex items-center justify-center border-2 border-gray-700 rounded-md w-3/4 max-sm:w-11/12 h-15 my-5 font-bold text-2xl bg-gray-200 align-middle">Login</Link>
 
-                <div className="w-3/4 flex py-5 items-center">
+                <div className="w-3/4 max-sm:w-11/12 flex py-5 items-center">
                     <div className="grow border-t border-black border-2"></div>
                     <span className="shrink mx-2 text-xl">or</span>
                     <div className="grow border-t border-black border-2"></div>
                 </div>
-                <p className="w-3/4 text-sm text-center text-gray-600">By tapping continue with Google or Apple, you agree to VolunteerMatch Terms of Use and Privacy Policy.</p>
+                <p className="w-3/4 max-sm:w-11/12 text-sm text-center text-gray-600">By tapping continue with Google or Apple, you agree to VolunteerMatch Terms of Use and Privacy Policy.</p>
 
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Google"/>
-                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Apple"/>
+                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 max-sm:w-11/12 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Google"/>
+                <input className="border-2 border-gray-700 rounded-md cursor-pointer w-3/4 max-sm:w-11/12 h-15 my-5 font-bold text-2xl align-center bg-gray-200" type="button" value="Continue with Apple"/>
             </form>
         </div>
         </>

@@ -11,8 +11,8 @@ function LogoutButton() {
     };
 
     return (
-        <button type="button" onClick={handleLogout} className='text-m font-semibold cursor-pointer'>
-            <div className='flex justify-center text-3xl'>🚪</div><p>Log out</p>
+        <button type="button" onClick={handleLogout} className='text-m max-sm:text-sm font-semibold cursor-pointer'>
+            <div className='flex justify-center text-3xl max-sm:text-2xl'>🚪</div><p>Log out</p>
         </button>
     );
 }

@@ -46,7 +46,7 @@ function formatTimeRange(start, end) {
 
 function InfoRow({ icon, children }) {
     return (
-        <li className="flex items-center gap-4 text-lg">
+        <li className="flex items-center gap-4 max-sm:gap-3 text-lg max-sm:text-base">
             <span className="w-8 text-center text-2xl">{icon}</span>
             <span>{children}</span>
         </li>
@@ -167,7 +167,7 @@ function OpportunityDetails() {
 
     return (
         <>
-        <div className="w-full max-w-xl mx-auto px-6 pb-10">
+        <div className="w-full max-w-xl mx-auto px-6 max-sm:px-4 pb-10">
             <div>
                 <h1 className='flex text-4xl justify-center mt-10 font-bold'>VolunteerMatch</h1>
                 <h2 className='flex text-2xl justify-center mt-2 mb-5'>Cause you can...</h2>
@@ -190,7 +190,7 @@ function OpportunityDetails() {
                 <>
                     <img className="w-full rounded-sm h-30 mb-5 object-cover border-black border-2" src={imageByTitle[opp.title]} alt={opp.title}></img>
 
-                    <h1 className="text-3xl font-bold">{opp.title}</h1>
+                    <h1 className="text-3xl max-sm:text-2xl font-bold">{opp.title}</h1>
                     <p className="text-gray-700 mb-5">{opp.organisation}</p>
 
                     <h2 className="text-2xl font-bold mb-1">Overview</h2>
